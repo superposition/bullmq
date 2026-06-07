@@ -74,9 +74,9 @@ export type RedisCommandArgument = string | Buffer;
 export interface BunRedisRawClient {
   connected: boolean;
   url?: string;
-  onconnect?: () => void;
-  onclose?: (error?: Error) => void;
-  onerror?: (error?: Error) => void;
+  onconnect?: (() => void) | null;
+  onclose?: ((error: Error) => void) | null;
+  onerror?: ((error?: Error) => void) | null;
 
   connect(): Promise<void>;
   close(): void;
